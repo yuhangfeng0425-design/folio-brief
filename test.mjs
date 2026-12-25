@@ -131,7 +131,7 @@ return {content:{text:window.calls.length===3?'malformed':JSON.stringify(slides)
   await button("theme:2").click();
   const calls = await f.evaluate(() => window.calls);
   assert.equal(calls.length, 3);
-  assert.equal(calls[0].messages[0].content.text, "读书会");
+  assert.match(calls[0].messages[0].content.text, /读书会/);
   assert(!calls[1].messages[0].content.text.includes(demo[2].title));
   assert.deepEqual(errors, []);
   console.log(

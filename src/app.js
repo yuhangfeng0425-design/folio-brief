@@ -262,7 +262,7 @@ function play() {
 function report(reply) {
   let q = reply._meta?.quotaConsumed;
   return q != null
-    ? "本次 AI · " + q + " 额度"
+    ? "本次 AI · " + Number(q).toFixed(5) + " 额度"
     : reply.usage?.totalTokens
       ? "本次 AI · " + reply.usage.totalTokens + " tokens"
       : "Anna AI";
@@ -295,16 +295,19 @@ async function generate(one) {
             role: "user",
             content: {
               type: "text",
-              text: one ? JSON.stringify(page()) : form.topic.trim(),
+              text:
+                instructions(
+                  n,
+                  one ? deck.lang : form.lang,
+                  one ? deck.audience : form.audience,
+                  one,
+                ) +
+                "\n材料：" +
+                JSON.stringify(one ? page() : form.topic.trim()),
             },
           },
         ],
-        systemPrompt: instructions(
-          n,
-          one ? deck.lang : form.lang,
-          one ? deck.audience : form.audience,
-          one,
-        ),
+        temperature: 0.3,
         thinking: false,
         maxTokens: one ? 850 : 600 * n + 220,
         modelPreferences: {
@@ -327,7 +330,13 @@ async function generate(one) {
       editor();
     } else fresh(slides, info);
     invalidate();
-    tell("已生成 · " + info);
+    tell(
+      (slides.length === n
+        ? "已生成"
+        : "AI 返回 " + slides.length + " 页，已全部保留，可手动增删") +
+        " · " +
+        info,
+    );
   } catch (e) {
     dialog(
       "<h2>生成未完成</h2><p>" +
