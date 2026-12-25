@@ -1,0 +1,25 @@
+{
+  "name": "folio-brief",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "npm run validate && node test.mjs",
+    "build": "node build.mjs",
+    "validate": "npm run build && anna-app validate --strict",
+    "dev": "npm run build && anna-app dev --no-llm"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "lucide": "^1.96.0",
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {
+    "@anna-ai/cli": "^0.1.77",
+    "esbuild": "^0.28.2",
+    "jszip": "^3.10.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "type": "module"
+}

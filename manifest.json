@@ -1,0 +1,30 @@
+{
+  "schema": 4,
+  "required_executas": [],
+  "tags": ["slides", "pptx", "presentation"],
+  "system_prompt_addendum": "When the user wants to make slides, open Folio Brief with open_app_view and pass the user brief in runtime_state.topic.",
+  "ui": {
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "Folio Brief",
+        "default": true,
+        "default_size": {
+          "w": 1160,
+          "h": 760
+        },
+        "min_size": {
+          "w": 360,
+          "h": 440
+        },
+        "single_instance": true
+      }
+    ],
+    "state_merge": "last_writer_wins"
+  }
+}

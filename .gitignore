@@ -1,0 +1,7 @@
+node_modules/
+.anna/
+bundle/
+.env*
+*.log
+test-results/
+

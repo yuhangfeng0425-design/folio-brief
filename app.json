@@ -1,0 +1,10 @@
+{
+  "slug": "folio-brief",
+  "logo_file": "assets/icon.png",
+  "screenshots": ["assets/studio.png", "assets/start.png"],
+  "name": "Folio Brief",
+  "category": "productivity",
+  "tagline": "从零散笔记到可编辑的 PowerPoint · AI 提案与汇报工作台",
+  "description": "输入主题或粘贴材料，用 Anna AI 一次生成整份中文或英文演示稿和逐页讲稿。自由切换视觉主题、调整版式、拖动排序、放映并导出可编辑的 .pptx。内置示例无需 AI 即可体验。仅在主动生成或改写时调用模型。",
+  "homepage_url": "https://github.com/yuhangfeng0425-design/folio-brief"
+}
